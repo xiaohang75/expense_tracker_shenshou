@@ -1,0 +1,60 @@
+server:
+    port: 8080
+spring:
+    application:
+      name: shenshou-expense-tracker
+    datasource:
+      url: jdbc:mysql://localhost:3306/account_book?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+      username: root
+      password: 1234
+      driver-class-name: com.mysql.cj.jdbc.Driver
+    redis:
+      host: localhost
+      port: 6379
+      database: 2
+    mvc:
+      pathmatch:
+        matching-strategy: ant_path_matcher
+jwt:
+  secret: emhhbmdoYW5n
+  expirationMs: 604800 # 1 hour in milliseconds
+mybatis-plus:
+  type-aliases-package: com.aws.system.domain.po
+  global-config:
+    db-config:
+      id-type: auto # 全局id类型为自增长
+      logic-delete-field: deleted
+      logic-delete-value:
+      logic-not-delete-value: 0
+  mapper-locations: "classpath*:/mapper/**/*.xml" # Mapper.xml文件地址，当前这个是默认值。
+  configuration:
+    log-prefix: "SQL:"
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+logging:
+  level:
+    root: info
+    com.aws.system: debug
+    org.springframework.web: info
+    org.springframework: warn
+    org.mybatis: debug
+    java.sql: debug
+    java.sql.PreparedStatement: debug
+  pattern:
+    dateformat: HH:mm:ss
+    console: "%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+knife4j:
+  enable: true
+  openapi:
+    title: 神兽记账本
+    description: "神兽记账本"
+    email: 1540713335@qq.com
+    concat: 张行
+    url: https://www.itcast.cn
+    version: v1.0.0
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - expense_tracker_shenshou.controler
